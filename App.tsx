@@ -1,20 +1,26 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { ApolloWrapper } from "./src/apollo/client";
+import { ThemeProvider } from "./src/context/ThemeContext";
+import { PostListScreen } from "./src/screens/PostListScreen";
+import { PostDetailsScreen } from "./src/screens/PostDetailsScreen";
+import { FavoritesScreen } from "./src/screens/FavoritesScreen";
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <ApolloWrapper>
+      <ThemeProvider>
+        <NavigationContainer>
+          <Stack.Navigator>
+            <Stack.Screen name='Posts' component={PostListScreen} />
+            <Stack.Screen name='Details' component={PostDetailsScreen} />
+            <Stack.Screen name='Favorites' component={FavoritesScreen} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </ThemeProvider>
+    </ApolloWrapper>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
